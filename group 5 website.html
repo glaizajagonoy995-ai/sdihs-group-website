@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Learning Journey</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #333;
+}
+
+header {
+    background-color: #d98da9;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+header h1 {
+    margin: 5px 0 10px;
+    font-size: 24px;
+}
+
+header p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    background-color: #f5c2d2;
+}
+
+nav a {
+    color: #493541;
+    text-decoration: none;
+    padding: 14px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a.active {
+    background-color: #e8a9bd;
+}
+
+.container {
+    display: flex;
+    gap: 25px;
+    padding: 20px;
+    min-height: 450px;
+    width: 100%;
+}
+
+.sidebar {
+    width: 160px;
+    min-width: 160px;
+    background-color: #f5c2d2;
+    padding: 8px;
+    height: fit-content;
+    box-shadow: 0 2px 7px rgba(0,0,0,0.15);
+}
+
+.sidebar a {
+    display: block;
+    color: #493541;
+    text-align: center;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 16px 5px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #e8a9bd;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 5px 10px;
+    line-height: 1.6;
+}
+
+main h1 {
+    font-size: 25px;
+    line-height: 1.5;
+}
+
+main h2 {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+main h3 {
+    font-size: 17px;
+    margin-top: 22px;
+}
+
+main p,
+main li {
+    font-size: 15px;
+}
+
+main ul,
+main ol {
+    padding-left: 25px;
+}
+
+.activity {
+    margin-bottom: 25px;
+}
+
+.activity h3 {
+    margin-bottom: 8px;
+}
+
+.quiz-question {
+    margin-bottom: 22px;
+}
+
+.quiz-question p {
+    font-weight: bold;
+}
+
+.quiz-question label {
+    display: block;
+    margin: 7px 0;
+    cursor: pointer;
+}
+
+.quiz-button {
+    background-color: #d98da9;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    margin: 8px 5px 8px 0;
+    font-size: 14px;
+}
+
+.quiz-button:hover {
+    background-color: #bd718f;
+}
+
+#quizResult {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.member-link {
+    color: #bd718f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.member-link:hover {
+    text-decoration: underline;
+}
+
+footer {
+    background-color: #d98da9;
+    color: white;
+    min-height: 55px;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px;
+}
+
+@media (max-width: 600px) {
+    nav a {
+        font-size: 10px;
+        padding: 12px 8px;
+    }
+
+    .container {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 115px;
+        min-width: 115px;
+    }
+
+    .sidebar a {
+        font-size: 11px;
+        padding: 14px 3px;
+    }
+
+    main {
+        padding: 5px;
+    }
+
+    main h1 {
+        font-size: 19px;
+    }
+
+    main h2 {
+        font-size: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>OUR LEARNING JOURNEY</h1>
+    <p>Santo Domingo Integrated High School</p>
+    <p>Brgy. Santo Domingo, Santa Rosa City, Laguna</p>
+</header>
+
+<nav>
+    <a href="#" class="active" onclick="showPage('home', this); return false;">Home</a>
+    <a href="#" onclick="showPage('guide', this); return false;">Guide</a>
+    <a href="#" onclick="showPage('content', this); return false;">Content</a>
+    <a href="#" onclick="showPage('information', this); return false;">Information</a>
+    <a href="#" onclick="showPage('activities', this); return false;">Activities</a>
+    <a href="#" onclick="showPage('assessments', this); return false;">Assessments</a>
+    <a href="#" onclick="showPage('enrichment', this); return false;">Enrichment Activities</a>
+    <a href="#" onclick="showPage('about', this); return false;">About</a>
+</nav>
+
+<div class="container">
+
+    <aside class="sidebar">
+        <a href="#" onclick="showPage('contentStandard', this); return false;">
+            Content<br>Standard
+        </a>
+
+        <a href="#" onclick="showPage('performanceStandard', this); return false;">
+            Performance<br>Standard
+        </a>
+
+        <a href="#" onclick="showPage('competencies', this); return false;">
+            Learning<br>Competencies
+        </a>
+
+        <a href="#" onclick="showPage('references', this); return false;">
+            References
+        </a>
+    </aside>
+
+    <main id="mainContent">
+        <h2>Computer Systems Servicing</h2>
+
+        <h1>
+            TECHNOLOGY AND LIVELIHOOD EDUCATION<br>
+            ICT<br>
+            Grade 9 and Grade 10
+        </h1>
+    </main>
+
+</div>
+
+<footer>
+    © Batang Santo Domingo: mabait, matalino, at aktibo. | 10-Pulag
+</footer>
+
+<script>
+function showPage(page, clicked) {
+
+    document.querySelectorAll("nav a, .sidebar a").forEach(function(link) {
+        link.classList.remove("active");
+    });
+
+    if (clicked) {
+        clicked.classList.add("active");
+    }
+
+    const pages = {
+
+        home: `
+            <h2>Computer Systems Servicing</h2>
+            <h1>
+                TECHNOLOGY AND LIVELIHOOD EDUCATION<br>
+                ICT<br>
+                Grade 9 and Grade 10
+            </h1>
+        `,
+
+        guide: `
+            <h2>Guide</h2>
+            <p>Welcome to Our Learning Journey!</p>
+            <p>Use the navigation bar to explore the lessons, activities, assessments, and other information on this website.</p>
+            <p>You can also use the sidebar to view the standards, learning competencies, and references.</p>
+        `,
+
+        content: `
+            <h2>Content</h2>
+            <h3>Troubleshooting and Repairing</h3>
+            <ul>
+                <li>Power</li>
+                <li>Display / Video</li>
+                <li>Audio</li>
+                <li>Storage Devices</li>
+                <li>Cooling System</li>
+                <li>Ports / Connectors</li>
+                <li>Drivers</li>
+            </ul>
+        `,
+
+        information: `
+            <h2>Information</h2>
+            <p>Computer Systems Servicing is part of Technology and Livelihood Education under ICT.</p>
+            <p>It teaches students about computer problems and the basic ways to troubleshoot and repair them.</p>
+        `,
+
+        activities: `
+            <h2>Activities</h2>
+            <p>Read the instructions and answer the following activities.</p>
+
+            <div class="activity">
+                <h3>Activity 1: Identify the Problem</h3>
+                <p><b>Direction:</b> Identify the possible computer problem in each situation.</p>
+                <ol>
+                    <li>The computer does not turn on.</li>
+                    <li>The monitor shows no display.</li>
+                    <li>The speakers have no sound.</li>
+                    <li>The computer cannot detect a storage device.</li>
+                    <li>The computer becomes too hot.</li>
+                </ol>
+                <p>Write your answers in your notebook.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Activity 2: Match the Computer Parts</h3>
+                <p><b>Direction:</b> Match each problem with the correct computer part.</p>
+                <ol>
+                    <li>No sound from the computer</li>
+                    <li>No picture on the screen</li>
+                    <li>Computer will not turn on</li>
+                    <li>Files cannot be saved</li>
+                    <li>Computer becomes too hot</li>
+                </ol>
+                <p><b>Choices:</b> Monitor, Power Supply, Speakers, Storage Device, Cooling System.</p>
+                <p>Write the correct answer beside each number.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Activity 3: Computer Safety</h3>
+                <p><b>Direction:</b> List five safety reminders that should be followed before troubleshooting or repairing a computer.</p>
+                <p>Write your answers in your notebook.</p>
+            </div>
+        `,
+
+        assessments: `
+            <h2>Assessment Quiz</h2>
+            <p>Choose the correct answer for each question.</p>
+
+            <form id="quizForm">
+
+                <div class="quiz-question">
+                    <p>1. What should you check first when a computer does not turn on?</p>
+                    <label><input type="radio" name="q1" value="A"> A. Monitor brightness</label>
+                    <label><input type="radio" name="q1" value="B"> B. Power connection</label>
+                    <label><input type="radio" name="q1" value="C"> C. Desktop wallpaper</label>
+                    <label><input type="radio" name="q1" value="D"> D. Speaker volume</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p>2. Which part displays images on the screen?</p>
+                    <label><input type="radio" name="q2" value="A"> A. Monitor</label>
+                    <label><input type="radio" name="q2" value="B"> B. Keyboard</label>
+                    <label><input type="radio" name="q2" value="C"> C. Mouse</label>
+                    <label><input type="radio" name="q2" value="D"> D. Speaker</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p>3. Which device is used to store computer files?</p>
+                    <label><input type="radio" name="q3" value="A"> A. Monitor</label>
+                    <label><input type="radio" name="q3" value="B"> B. Microphone</label>
+                    <label><input type="radio" name="q3" value="C"> C. Hard Drive</label>
+                    <label><input type="radio" name="q3" value="D"> D. Webcam</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p>4. What is the purpose of a cooling system?</p>
+                    <label><input type="radio" name="q4" value="A"> A. To increase volume</label>
+                    <label><input type="radio" name="q4" value="B"> B. To cool computer parts</label>
+                    <label><input type="radio" name="q4" value="C"> C. To store files</label>
+                    <label><input type="radio" name="q4" value="D"> D. To display pictures</label>
+                </div>
+
+                <div class="quiz-question">
+                    <p>5. Why should safety procedures be followed when repairing a computer?</p>
+                    <label><input type="radio" name="q5" value="A"> A. To make the computer look new</label>
+                    <label><input type="radio" name="q5" value="B"> B. To finish without checking</label>
+                    <label><input type="radio" name="q5" value="C"> C. To avoid accidents and damage</label>
+                    <label><input type="radio" name="q5" value="D"> D. To make the computer heavier</label>
+                </div>
+
+                <button type="button" class="quiz-button" onclick="checkQuiz()">
+                    Submit Answers
+                </button>
+
+                <button type="reset" class="quiz-button" onclick="resetQuiz()">
+                    Try Again
+                </button>
+
+            </form>
+
+            <div id="quizResult"></div>
+        `,
+
+        enrichment: `
+            <h2>Enrichment Activities</h2>
+            <p>Try these additional activities to practice what you have learned.</p>
+
+            <div class="activity">
+                <h3>Enrichment Activity 1: What Would You Do?</h3>
+                <p><b>Situation:</b> Your computer suddenly has no sound.</p>
+                <p><b>Task:</b> Write three things you would check to find the possible cause of the problem.</p>
+                <p>Explain your answers briefly.</p>
+            </div>
+
+            <div class="activity">
+                <h3>Enrichment Activity 2: Make a Troubleshooting Guide</h3>
+                <p><b>Task:</b> Create a simple guide about what to do when a computer does not turn on.</p>
+                <p>Include five basic steps and arrange them in the correct order.</p>
+                <p>You may use short sentences and drawings.</p>
+            </div>
+        `,
+
+        about: `
+            <h2>About</h2>
+            <p>This website is made for our Technology and Livelihood Education - ICT subject.</p>
+
+            <h3>Members</h3>
+            <ol>
+                <li>
+                    <a class="member-link" href="https://www.facebook.com/kizhle" target="_blank" rel="noopener noreferrer">
+                        Kizhle Ann Catalan
+                    </a>
+                </li>
+                <li>
+                    <a class="member-link" href="https://www.facebook.com/glaiza.jagonoy.505" target="_blank" rel="noopener noreferrer">
+                        Glaiza Jagonoy
+                    </a>
+                </li>
+                <li>
+                    <a class="member-link" href="https://www.facebook.com/reeshamae.madregalejos" target="_blank" rel="noopener noreferrer">
+                        Reesha Mae Doploso
+                    </a>
+                </li>
+            </ol>
+        `,
+
+        contentStandard: `
+            <h2>Content Standard</h2>
+            <h3>Troubleshooting and Repairing</h3>
+            <ul>
+                <li>Power</li>
+                <li>Display / Video</li>
+                <li>Audio</li>
+                <li>Storage Devices</li>
+                <li>Cooling System</li>
+                <li>Ports / Connectors</li>
+                <li>Drivers</li>
+            </ul>
+        `,
+
+        performanceStandard: `
+            <h2>Performance Standard</h2>
+            <p>The learners perform procedures in setting up computer system with safety precautions.</p>
+        `,
+
+        competencies: `
+            <h2>Learning Competencies</h2>
+            <p><b>5.</b> Perform troubleshooting and repair of the computer system with safety procedures.</p>
+        `,
+
+        references: `
+            <h2>References</h2>
+            <p>ChatGPT</p>
+            <p>
+                <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+                    https://chatgpt.com/
+                </a>
+            </p>
+        `
+    };
+
+    document.getElementById("mainContent").innerHTML =
+        pages[page] || pages.home;
+}
+
+function checkQuiz() {
+    const answers = {
+        q1: "B",
+        q2: "A",
+        q3: "C",
+        q4: "B",
+        q5: "C"
+    };
+
+    let score = 0;
+    let unanswered = 0;
+
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (!selected) {
+            unanswered++;
+        } else if (selected.value === answers[question]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("quizResult");
+
+    if (unanswered > 0) {
+        result.innerHTML = "Please answer all 5 questions first.";
+        return;
+    }
+
+    result.innerHTML =
+        "Your Score: " + score + " / 5<br>" +
+        (score === 5 ? "Excellent work!" :
+        score >= 3 ? "Good job! Keep learning." :
+        "Keep practicing. You can try again!");
+}
+
+function resetQuiz() {
+    const result = document.getElementById("quizResult");
+
+    if (result) {
+        result.innerHTML = "";
+    }
+}
+</script>
+
+</body>
+</html>
